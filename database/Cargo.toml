@@ -11,7 +11,7 @@ rosu-mods = { version = "0.4.1", features = ["serde"] }
 rosu-v2 = { version = "0.11.0", features = ["serialize"] }
 serde.workspace = true
 serde_json = "1.0.150"
-sqlx = { version = "0.9.0", features = ["runtime-tokio", "macros", "time", "bigdecimal", "postgres", "json"] }
+mnemosyne = { git = "https://github.com/arewelazeryet/mnemosyne.git" }
 time = "0.3.53"
 tokio.workspace = true
 tokio-tungstenite.workspace = true

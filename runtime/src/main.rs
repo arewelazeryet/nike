@@ -12,17 +12,21 @@ async fn main() -> Result<()> {
 
     prometheus()?;
 
-    let database = nike_database::initialize_database().await?;
+    let state = nike_database::initialize_database().await?;
     tracing::info!("Initialized a database connection");
 
-    let cursor = database.get_last_inserted_score().await?.map(|v| v as u64);
+    let cursor = state
+        .database()
+        .get_last_inserted_score()
+        .await?
+        .map(|v| v as u64);
     tracing::info!(cursor = cursor, "Latest inserted score id found");
 
     let (sender, receiver) = tokio::sync::mpsc::unbounded_channel();
 
     tokio::select! {
         _ = nike_socket::init_socket_thread(sender, cursor) => {},
-        _ = nike_database::database_loop(database, receiver) => {},
+        _ = nike_database::database_loop(state, receiver) => {},
 
     }
     Ok(())
